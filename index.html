@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erandol Run Marathon 2027 - Improved Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary-purple: #9a55ff;
+      --deep-purple: #5b21b6;
+      --primary-red: #fe7096;
+      --primary-orange: #f58220;
+      --primary-teal: #07cdae;
+      --error-red: #dc2626;
+      --bg-purple-tint: #f6f5fb;
+      --card-white: #ffffff;
+      --text-main: #2c2e33;
+      --text-muted: #6c7293;
+      --border-soft: #ebedf2;
+      --grad-coral: linear-gradient(135deg, #ffbf96 0%, #fe7096 100%);
+      --grad-blue: linear-gradient(135deg, #90caf9 0%, #047edf 100%);
+      --grad-mint: linear-gradient(135deg, #84d9d2 0%, #07cdae 100%);
+      --grad-purple: linear-gradient(135deg, #da8cff 0%, #9a55ff 100%);
+      --shadow-card: 0 4px 20px rgba(154, 85, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background-color: var(--bg-purple-tint);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Toast Notification Banner */
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 400;
+      background: #1f2937;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      max-width: 360px;
+      border-left: 4px solid var(--primary-purple);
+    }
+
+    .toast-banner.show {
+      display: flex;
+    }
+
+    /* =========================================================
+       VIEW 1: CLEAN MINIMALIST FIRST PAGE (LANDING SCREEN)
+       ========================================================= */
+    #landingView {
+      min-height: 100vh;
+      position: relative;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #ede9fe 0%, #f6f5fb 55%, #ffffff 100%);
+    }
+
+    #landingView.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-left-login-link {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 150;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--deep-purple);
+      border: 1.5px solid #e9d5ff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(154, 85, 255, 0.12);
+      transition: all 0.2s ease;
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .top-left-login-link:hover {
+      background: var(--grad-purple);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .hero-center-card {
+      max-width: 680px;
+      width: 100%;
+      background: var(--grad-purple);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 52px 34px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(126, 34, 206, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-center-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      top: -80px;
+      left: -60px;
+      pointer-events: none;
+    }
+
+    .hero-center-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      right: -70px;
+      bottom: -80px;
+      pointer-events: none;
+    }
+
+    .hero-event-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      margin-bottom: 18px;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-main-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(34px, 6vw, 54px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 4px 16px rgba(59, 7, 100, 0.2);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(14.5px, 2.2vw, 17px);
+      color: #faf5ff;
+      max-width: 540px;
+      margin: 0 auto 32px;
+      font-weight: 600;
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-hero-cta {
+      background: #ffffff;
+      color: #6b21a8;
+      border: none;
+      padding: 16px 38px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 900;
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(46, 16, 101, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-hero-cta:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(46, 16, 101, 0.34);
+    }
+
+    /* =========================================================
+       VIEW 2: ADMIN & ASSISTANT LOGIN PAGE
+       ========================================================= */
+    #loginView {
+      min-height: 100vh;
+      padding: 24px 16px;
+      background: radial-gradient(circle at bottom left, #ede9fe 0%, #f6f5fb 60%, #ffffff 100%);
+    }
+
+    #loginView.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-page-card {
+      max-width: 430px;
+      width: 100%;
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--primary-purple);
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: 0 14px 36px rgba(154, 85, 255, 0.14);
+    }
+
+    .login-back-row {
+      margin-bottom: 16px;
+    }
+
+    .btn-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8f7fc;
+      color: var(--deep-purple);
+      border: 1px solid #e9d5ff;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-back-home:hover {
+      background: #f3e8ff;
+    }
+
+    .login-header {
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+
+    .login-header h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .login-header p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .role-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-pick-btn {
+      padding: 10px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8f7fc;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s;
+    }
+
+    .role-pick-btn.active {
+      background: var(--grad-purple);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(154, 85, 255, 0.25);
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .field-group input,
+    .field-group select {
+      padding: 9px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--primary-purple);
+    }
+
+    .field-group select:disabled {
+      background: #f1f5f9;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .login-msg {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .btn-login-submit {
+      width: 100%;
+      background: var(--grad-purple);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 14px rgba(154, 85, 255, 0.28);
+    }
+
+    .login-hint {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #f8f7fc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       VIEW 3: PUBLIC ENTRY FORM PAGE (formView)
+       ========================================================= */
+    .subpage-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: 0 2px 12px rgba(44, 46, 51, 0.05);
+    }
+
+    .subpage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-print {
+      background: var(--grad-mint);
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 10px rgba(7, 205, 174, 0.25);
+    }
+
+    .btn-login-mini {
+      background: #f3e8ff;
+      color: var(--deep-purple);
+      border: 1px solid #d8b4fe;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-logout {
+      background: var(--grad-coral);
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 10px rgba(254, 112, 150, 0.28);
+    }
+
+    .role-badge {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #d8b4fe;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-page-wrapper {
+      padding: 20px 14px 44px;
+    }
+
+    .a4-sheet {
+      max-width: 840px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-top: 5px solid var(--primary-purple);
+      border-radius: 12px;
+      padding: 22px 26px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sponsor-header {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 1.5fr repeat(3, 1fr);
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sponsor-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .sponsor-label {
+      font-size: 8px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .sponsor-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-purple);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1.1;
+      background: #faf8ff;
+    }
+
+    .main-event-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    .event-title-top {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .event-title-run {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      color: var(--primary-purple);
+      line-height: 0.95;
+    }
+
+    .event-title-sub {
+      background: var(--grad-purple);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 10px;
+      letter-spacing: 1.2px;
+      margin-top: 2px;
+      border-radius: 4px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .reg-no-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .reg-no-input {
+      width: 110px;
+      border: none;
+      border-bottom: 2px solid var(--primary-purple);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--deep-purple);
+      padding: 2px 6px;
+      background: #f3e8ff;
+      border-radius: 4px 4px 0 0;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      cursor: not-allowed;
+      user-select: none;
+      outline: none;
+    }
+
+    .ribbon-banner {
+      background: var(--grad-purple);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 5px 26px;
+      border-radius: 999px;
+    }
+
+    .date-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .date-input {
+      border: none;
+      border-bottom: 1.5px solid #6b7280;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 2px 4px;
+      font-family: inherit;
+      background: transparent;
+    }
+
+    .req {
+      color: var(--error-red);
+      font-weight: 900;
+      margin-left: 2px;
+    }
+
+    .form-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 11px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .form-line label {
+      white-space: nowrap;
+      color: var(--text-main);
+    }
+
+    .line-input {
+      flex: 1;
+      border: none;
+      border-bottom: 1.5px solid #9ca3af;
+      padding: 4px 6px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      background: transparent;
+      outline: none;
+    }
+
+    .line-input:focus,
+    .select-input:focus {
+      border-bottom-color: var(--primary-purple);
+    }
+
+    .line-input.invalid,
+    .select-input.invalid {
+      border-bottom: 2px solid var(--error-red) !important;
+      background-color: #fef2f2 !important;
+    }
+
+    .address-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .triple-row {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 1fr;
+      gap: 14px;
+      margin-bottom: 11px;
+      align-items: center;
+    }
+
+    .triple-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .triple-item label {
+      white-space: nowrap;
+    }
+
+    .select-input {
+      flex: 1;
+      border: none;
+      border-bottom: 1.5px solid #9ca3af;
+      padding: 4px 4px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      background: transparent;
+      outline: none;
+    }
+
+    .age-suffix {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .fee-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 0 10px;
+      padding: 12px 14px;
+      background: #faf8ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .payment-mode-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .pay-mode-card {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #d8b4fe;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.18s;
+    }
+
+    .pay-mode-card.active {
+      border-color: var(--primary-purple);
+      background: #f3e8ff;
+      color: var(--deep-purple);
+      box-shadow: 0 3px 10px rgba(154, 85, 255, 0.14);
+    }
+
+    .pay-mode-card input[type="radio"] {
+      accent-color: var(--primary-purple);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .rzp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eef2ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Razorpay Simulator Fallback Modal */
+    .rzp-sim-header {
+      background: linear-gradient(135deg, #1e293b 0%, #312e81 100%);
+      color: #ffffff;
+      margin: -22px -22px 16px;
+      padding: 18px 22px;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rzp-method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .rzp-method-btn {
+      padding: 10px 8px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .rzp-method-btn.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .status-paid {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #10b981;
+    }
+
+    .status-locked-other {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #d8b4fe;
+    }
+
+    .status-disabled {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #ef4444;
+    }
+
+    .kit-info {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      line-height: 1.55;
+      background: #faf8ff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .selection-grid-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+      margin: 12px 0 16px;
+    }
+
+    .tshirt-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .block-title {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .grid-table th,
+    .grid-table td {
+      border: 1px solid #d1d5db;
+      padding: 5px 4px;
+    }
+
+    .grid-table th {
+      background: #f8f7fc;
+      color: var(--text-main);
+    }
+
+    .check-cell {
+      height: 28px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 16px;
+      color: #059669;
+    }
+
+    .check-cell.selected {
+      background: #d1fae5;
+      font-weight: 900;
+    }
+
+    .table-error {
+      outline: 2px solid var(--error-red);
+      background: #fef2f2;
+    }
+
+    .rules-ribbon {
+      display: inline-block;
+      background: var(--grad-coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px 18px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .rules-list {
+      padding-left: 20px;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: #374151;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .agreement-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #f8f7fc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .agreement-box.invalid {
+      border-color: var(--error-red);
+      background: #fef2f2;
+    }
+
+    .agreement-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-purple);
+      cursor: pointer;
+    }
+
+    .submit-bar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .error-banner {
+      color: var(--error-red);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .btn-submit {
+      background: var(--grad-purple);
+      color: #fff;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(154, 85, 255, 0.25);
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* =========================================================
+       VIEW 4 & 5: POST-LOGIN ADMIN/ASSISTANT PANEL & BIB CARD
+       ========================================================= */
+    .panel-workspace {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 16px 46px;
+    }
+
+    .panel-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 14px;
+    }
+
+    .panel-top h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .panel-mode-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .mode-pill-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f8f7fc;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-pill-btn.active {
+      background: var(--grad-purple);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      border-radius: 10px;
+      padding: 16px 18px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(44, 46, 51, 0.08);
+    }
+
+    .stat-box::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      right: -24px;
+      bottom: -24px;
+      pointer-events: none;
+    }
+
+    .stat-box-coral { background: var(--grad-coral); }
+    .stat-box-blue { background: var(--grad-blue); }
+    .stat-box-mint { background: var(--grad-mint); }
+    .stat-box-purple { background: var(--grad-purple); }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .stat-val {
+      font-size: 23px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 4px;
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .assistant-accepted-strip {
+      background: #faf8ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .assistant-accepted-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #6b21a8;
+      margin-bottom: 8px;
+    }
+
+    .assistant-counts-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .assistant-count-pill {
+      background: #ffffff;
+      border: 1px solid #d8b4fe;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .admin-count-pill {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+    }
+
+    .assistant-manager-box {
+      background: #faf8ff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .assistant-manager-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .assistant-manager-header h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .assistant-create-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .assistant-create-form input {
+      padding: 8px 11px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    .assistant-users-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .assistant-user-chip {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .admin-find-bar {
+      background: #f8f7fc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-find-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    .payment-filter-select {
+      padding: 8px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .btn-qr-scan {
+      background: var(--grad-blue);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-sm-edit {
+      background: var(--grad-blue);
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-sm-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid var(--border-soft);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .data-table th {
+      background: #f8f7fc;
+      color: var(--text-main);
+      font-weight: 800;
+      white-space: nowrap;
+      border-bottom: 2px solid #e9d5ff;
+    }
+
+    .data-table tr:nth-child(even) {
+      background: #fcfbfe;
+    }
+
+    .mini-qr-img {
+      width: 54px;
+      height: 54px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #fff;
+      display: block;
+    }
+
+    /* Bib Card View */
+    .bib-wrapper {
+      max-width: 780px;
+      margin: 22px auto 44px;
+      padding: 0 14px;
+    }
+
+    .bib-controls {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bib-ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .bib-ctrl-group input,
+    .bib-ctrl-group select {
+      padding: 7px 10px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    .bib-top-caption {
+      text-align: center;
+      margin-bottom: 12px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--text-main);
+    }
+
+    .bib-card {
+      background: #fff;
+      border: 2px solid #111827;
+      width: 100%;
+      aspect-ratio: 1.42 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .bib-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 36px;
+    }
+
+    .bib-band {
+      background: #e31e24;
+      border-top: 8px solid #6b68a8;
+      border-bottom: 8px solid #6b68a8;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      flex: 1;
+    }
+
+    .bib-side-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .bib-side-text.right {
+      transform: none;
+    }
+
+    .bib-number-display {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(72px, 16vw, 155px);
+      line-height: 1;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .bib-footer {
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .bib-icon-box {
+      width: 44px;
+      height: 44px;
+      background: #1f2937;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border-radius: 3px;
+    }
+
+    /* Post-Submit & Edit Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 46, 51, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(44, 46, 51, 0.25);
+      border-top: 5px solid var(--primary-purple);
+      position: relative;
+    }
+
+    .modal-close-icon {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #f8f7fc;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+    }
+
+    .modal-close-icon:hover {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #fca5a5;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-purple);
+      margin-bottom: 12px;
+      padding-right: 32px;
+    }
+
+    .pdf-auto-status {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .receipt-flex {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #faf8ff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-details {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .receipt-qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .edit-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Hidden Offscreen Slip Container for html2canvas + jsPDF */
+    .pdf-slip-render-stage {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 794px;
+      background: #ffffff;
+      padding: 28px;
+      color: #111827;
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+
+    @media (max-width: 820px) {
+      .assistant-create-form,
+      .edit-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .sponsor-header {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .main-event-logo {
+        grid-column: 1 / -1;
+        order: -1;
+        margin-bottom: 8px;
+      }
+      .triple-row,
+      .selection-grid-wrap {
+        grid-template-columns: 1fr;
+      }
+      .receipt-flex {
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-center-card {
+        padding: 40px 20px;
+      }
+    }
+
+    @media print {
+      .subpage-topbar,
+      .top-left-login-link,
+      .submit-bar,
+      .bib-controls,
+      .modal-backdrop,
+      .toast-banner {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .form-page-wrapper,
+      .view-section {
+        padding: 0;
+      }
+      .a4-sheet {
+        box-shadow: none;
+        border: 1.5px solid #000;
+        max-width: 100%;
+        padding: 14px 18px;
+      }
+      .bib-card {
+        box-shadow: none;
+      }
+      body.printing-slip > *:not(#pdfSlipRenderStage) {
+        display: none !important;
+      }
+      body.printing-slip #pdfSlipRenderStage {
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        display: block !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <!-- =========================================================
+       VIEW 1: FIRST PAGE (CLEAN CENTER HERO + TOP-LEFT LOGIN ICON)
+       ========================================================= -->
+  <section id="landingView" class="view-section active">
+    <button type="button" class="top-left-login-link" onclick="openLoginPage()" title="Admin Login">
+      <span>🔐</span>
+      <span id="landingLoginLinkText">Admin Login</span>
+    </button>
+
+    <div class="hero-center-card">
+      <div class="hero-event-tag">ERANDOL RUN MARATHON • 2027</div>
+      <h1 class="hero-main-title">RUN FORM 2027</h1>
+      <p class="hero-subtitle">
+        सार्वजनिक नोंदणी अर्ज भरा, ₹१०० प्रवेश फीची डेमो प्रक्रिया पूर्ण करा आणि नोंदणी क्रमांक, QR कोड व PDF पावती मिळवा.
+      </p>
+      <div style="max-width:680px;margin:14px auto 0;padding:10px 14px;border:1px solid #f59e0b;border-radius:10px;background:#fffbeb;color:#92400e;font-size:13px;font-weight:800;line-height:1.6;">
+        🧪 DEMO MODE — या आवृत्तीत खरे पेमेंट होत नाही. नोंदणीची माहिती फक्त या ब्राउझरमध्ये सेव्ह होते; Firebase सर्व्हरशी जोडलेली नाही.
+      </div>
+      <button type="button" class="btn-hero-cta" onclick="openPublicForm()">
+        <span>📝</span>
+        <span>RUN FORM 2027</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: ADMIN LOGIN PAGE
+       ========================================================= -->
+  <section id="loginView" class="view-section">
+    <div class="login-page-card">
+      <div class="login-back-row">
+        <button type="button" class="btn-back-home" onclick="openLandingPage()">
+          ← मुख्य पृष्ठ (Home)
+        </button>
+      </div>
+
+      <div class="login-header">
+        <h2>🛡️ Admin Login</h2>
+        <p>Admin पॅनेल उघडण्यासाठी लॉगिन करा</p>
+      </div>
+
+      <form id="roleLoginForm" onsubmit="handleRoleLogin(event)">
+        <div class="field-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" value="admin" required />
+        </div>
+        <div class="field-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" value="2027" required />
+        </div>
+        <div id="loginMsgBox" class="login-msg"></div>
+        <button type="submit" class="btn-login-submit" id="loginSubmitBtn">Login as Admin</button>
+      </form>
+
+      <div class="login-hint">
+        <strong>Demo Admin Login:</strong><br />
+        Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>2027</code><br />
+        <span style="color:#b45309;">टीप: हा डेमो लॉगिन आहे. प्रत्यक्ष वेबसाइटवर सुरक्षित Firebase Authentication वापरा.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: PUBLIC REGISTRATION FORM PAGE (formView)
+       ========================================================= -->
+  <main id="formView" class="view-section">
+    <div class="subpage-topbar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-back-home" onclick="openLandingPage()">← मुख्य पृष्ठ (Home)</button>
+      </div>
+      <div class="subpage-actions">
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ Print / PDF</button>
+      </div>
+    </div>
+
+    <div class="form-page-wrapper">
+      <form id="marathonForm" class="a4-sheet" novalidate>
+        <!-- Top Sponsors & Event Logo -->
+        <div class="sponsor-header">
+          <div class="sponsor-box">
+            <span class="sponsor-label">• Organized By •</span>
+            <div class="sponsor-badge" style="border-color:#15803d; color:#15803d;">सेवा<br>फाऊंडेशन</div>
+          </div>
+          <div class="sponsor-box">
+            <span class="sponsor-label">• Associate Sponsor •</span>
+            <div class="sponsor-badge" style="border-color:#1d4ed8; color:#1d4ed8;">BALAJI<br>GROUP</div>
+          </div>
+          <div class="sponsor-box">
+            <span class="sponsor-label">• Associate Sponsor •</span>
+            <div class="sponsor-badge" style="border-color:#047857; color:#047857;">TRIVEDI<br>FOUNDATION</div>
+          </div>
+
+          <div class="main-event-logo">
+            <div class="event-title-top">ERANDOL</div>
+            <div class="event-title-run">RUN</div>
+            <div class="event-title-sub">MARATHON 2027</div>
+          </div>
+
+          <div class="sponsor-box">
+            <span class="sponsor-label">• Supported by •</span>
+            <div class="sponsor-badge" style="border-color:#0284c7; color:#0284c7;">नगर परिषद<br>एरंडोल</div>
+          </div>
+          <div class="sponsor-box">
+            <span class="sponsor-label">• Supported by •</span>
+            <div class="sponsor-badge" style="border-color:#1e3a8a; color:#1e3a8a;">महाराष्ट्र<br>पोलीस</div>
+          </div>
+          <div class="sponsor-box">
+            <span class="sponsor-label">• Supported by •</span>
+            <div class="sponsor-badge" style="border-color:#d97706; color:#b45309;">स्थानिक<br>सहकार्य</div>
+          </div>
+        </div>
+
+        <!-- Registration Number (Read-Only Default), Title Ribbon & Date -->
+        <div class="meta-row">
+          <div class="reg-no-box">
+            <label for="regNo">नोंदणी क्र.<span class="req">*</span> :</label>
+            <input type="text" id="regNo" class="reg-no-input" value="3001" readonly tabindex="-1" title="नोंदणी क्रमांक आपोआप दिला जाईल" />
+          </div>
+
+          <div class="ribbon-banner">RUN FORM 2027 • प्रवेश अर्ज</div>
+
+          <div class="date-box">
+            <label for="entryDate">दिनांक :</label>
+            <input type="date" id="entryDate" class="date-input" value="2027-01-25" />
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-line">
+          <label for="fullName">नाव<span class="req">*</span> :</label>
+          <input type="text" id="fullName" class="line-input" placeholder="स्पर्धकाचे पूर्ण नाव लिहा" required />
+        </div>
+
+        <!-- Two-line Full Address -->
+        <div class="form-line" style="align-items: flex-start;">
+          <label for="addrLine1" style="padding-top: 4px;">संपुर्ण पत्ता<span class="req">*</span> :</label>
+          <div class="address-stack">
+            <input type="text" id="addrLine1" class="line-input" placeholder="घर क्र., गल्ली / कॉलनी, गाव / शहर" required />
+            <input type="text" id="addrLine2" class="line-input" placeholder="तालुका, जिल्हा, पिनकोड" required />
+          </div>
+        </div>
+
+        <!-- DOB, Age, Gender -->
+        <div class="triple-row">
+          <div class="triple-item">
+            <label for="dob">जन्म तारीख<span class="req">*</span> :</label>
+            <input type="date" id="dob" class="line-input" required />
+          </div>
+
+          <div class="triple-item">
+            <label for="age">वय<span class="req">*</span> :</label>
+            <input type="number" id="age" class="line-input" min="5" max="100" placeholder="वय" required />
+            <span class="age-suffix">वर्षे</span>
+          </div>
+
+          <div class="triple-item">
+            <label for="gender">लिंग<span class="req">*</span> :</label>
+            <select id="gender" class="select-input" required>
+              <option value="">निवडा</option>
+              <option value="पुरुष">पुरुष</option>
+              <option value="महिला">महिला</option>
+              <option value="इतर">इतर</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mobile Contact -->
+        <div class="form-line">
+          <label for="contact">संपर्क<span class="req">*</span> :</label>
+          <input type="tel" id="contact" class="line-input" maxlength="10" pattern="[0-9]{10}" placeholder="१० अंकी मोबाईल नंबर" required />
+        </div>
+
+        <!-- Email (Optional) -->
+        <div class="form-line">
+          <label for="email">ई-मेल :</label>
+          <input type="email" id="email" class="line-input" placeholder="example@email.com (ऐच्छिक)" />
+        </div>
+
+        <!-- Entry Fee & Razorpay Online Payment -->
+        <div class="fee-row">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:15.5px; font-weight:900; color:var(--deep-purple);">प्रवेश फी :- ₹१००</span>
+            <span id="formFeeStatusBadge" class="status-pill status-paid">💳 Razorpay Online (UPI / Card / NetBanking)</span>
+          </div>
+          <span class="rzp-badge">⚡ Secured by Razorpay</span>
+        </div>
+
+        <!-- Kit Details -->
+        <div class="kit-info">
+          प्रत्येक सहभाग घेतलेल्या स्पर्धकास एक किट देण्यात येईल ज्यात खालील वस्तु देण्यात येतील.<br />
+          <strong>(1 टी शर्ट, 1 मेडल, ग्लुकोविटा, पानी बॉटल, प्रथमोपचार साहित्य)</strong>
+        </div>
+
+        <!-- T-Shirt Size & Track Category Selection Tables -->
+        <div class="selection-grid-wrap">
+          <div class="tshirt-block">
+            <div class="block-title">
+              टी-शर्ट साइज व ट्रॅक<span class="req">*</span> :<br />
+              <span style="font-size:12px; font-weight:600;">(योग्य मापाखाली ✓ टिक करणे)</span>
+            </div>
+            <table class="grid-table" id="tshirtTable">
+              <thead>
+                <tr>
+                  <th>S</th>
+                  <th>M</th>
+                  <th>L</th>
+                  <th>XL</th>
+                  <th>XXL</th>
+                  <th>XXXL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="check-cell" data-size="S" onclick="selectTshirt(this)"></td>
+                  <td class="check-cell" data-size="M" onclick="selectTshirt(this)"></td>
+                  <td class="check-cell" data-size="L" onclick="selectTshirt(this)"></td>
+                  <td class="check-cell" data-size="XL" onclick="selectTshirt(this)"></td>
+                  <td class="check-cell" data-size="XXL" onclick="selectTshirt(this)"></td>
+                  <td class="check-cell" data-size="XXXL" onclick="selectTshirt(this)"></td>
+                </tr>
+              </tbody>
+            </table>
+            <input type="hidden" id="selectedTshirt" required />
+          </div>
+
+          <div>
+            <div class="block-title" style="margin-bottom:4px;">
+              स्पर्धा गट व अंतर निवडा<span class="req">*</span> :
+            </div>
+            <table class="grid-table" id="trackTable">
+              <thead>
+                <tr>
+                  <th>गट</th>
+                  <th>3 Km</th>
+                  <th>5 Km</th>
+                  <th>7 Km</th>
+                  <th>7 Km<br /><span style="font-size:9px;">एरंडोल बाहेरील</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>पुरुष गट</th>
+                  <td class="check-cell" data-group="पुरुष गट" data-dist="3 Km" onclick="selectTrack(this)"></td>
+                  <td class="check-cell" data-group="पुरुष गट" data-dist="5 Km" onclick="selectTrack(this)"></td>
+                  <td class="check-cell" data-group="पुरुष गट" data-dist="7 Km" onclick="selectTrack(this)"></td>
+                  <td class="check-cell" data-group="पुरुष गट" data-dist="7 Km (एरंडोल बाहेरील)" onclick="selectTrack(this)"></td>
+                </tr>
+                <tr>
+                  <th>महिला गट</th>
+                  <td class="check-cell" data-group="महिला गट" data-dist="3 Km" onclick="selectTrack(this)"></td>
+                  <td class="check-cell" data-group="महिला गट" data-dist="5 Km" onclick="selectTrack(this)"></td>
+                  <td class="check-cell" data-group="महिला गट" data-dist="7 Km" onclick="selectTrack(this)"></td>
+                  <td class="check-cell" data-group="महिला गट" data-dist="7 Km (एरंडोल बाहेरील)" onclick="selectTrack(this)"></td>
+                </tr>
+              </tbody>
+            </table>
+            <input type="hidden" id="selectedGroup" required />
+            <input type="hidden" id="selectedDistance" required />
+          </div>
+        </div>
+
+        <!-- Rules & Self Declaration -->
+        <div>
+          <div class="rules-ribbon">स्पर्धेचे नियम खालील प्रमाणे</div>
+          <ol class="rules-list">
+            <li>विजयी स्पर्धकास वयाचा पुरावा सादर करावा लागेल.</li>
+            <li>एका स्पर्धकास एकच सहभाग किट देण्यात येईल.</li>
+            <li>टी शर्ट ची साईज बदलून मिळणार नाही आपण दिलेल्या मापाणूसारच टी-शर्ट मिळेल.</li>
+            <li>दि. 31/01/2027 पर्यन्त नोंदणी करणाऱ्यांनाच सहभाग किट मिळेल.</li>
+            <li>आयोजकांचा निर्णय अंतिम राहील (आयोजक नियमात बदल करु शकतात)</li>
+            <li>
+              <strong>स्व घोषणापत्र :</strong> मी नियोजित स्पर्धेत स्वइच्छेने सहभाग घेत आहे म्हणून स्पर्धेदरम्यान मला कुठल्याही प्रकारची इजा व गंभीर दुखापत झाल्यास त्यासाठी मी स्वतः जबाबदार असेल व मी माझ्या दुखापती साठी स्पर्धा आयोजक, प्रायोजक व स्पर्धा स्वयंसेवक यांना जबाबदार धरणार नाही. तसेच स्पर्धेदरम्यान होणाऱ्या माझ्या सहभागाचे फोटो, विडियो आणि फिल्म मध्ये माझी प्रतिमा वापरण्याची संमती देतो. मी वरील नियम व स्वघोषणा पत्र वाचले असून ते मला मान्य आहेत.
+            </li>
+          </ol>
+        </div>
+
+        <!-- Mandatory Rules Agreement Checkbox -->
+        <label class="agreement-box" id="agreementBox">
+          <input type="checkbox" id="agreeRules" required />
+          <span>स्पर्धेचे नियम मान्य व स्वघोषणापत्र स्वीकारले आहे.<span class="req">*</span></span>
+        </label>
+
+        <!-- Submit & Reset Controls -->
+        <div class="submit-bar">
+          <div id="errorBanner" class="error-banner">⚠️ कृपया सर्व अनिवार्य (*) माहिती भरा आणि नियम मान्य करा.</div>
+          <div style="display:flex; gap:10px; margin-left:auto;">
+            <button type="button" class="btn-reset" onclick="resetFormFields()">रीसेट करा</button>
+            <button type="submit" class="btn-submit">अर्ज सबमिट करा (Submit &amp; PDF Slip)</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 4: POST-LOGIN ADMIN PANEL (panelView)
+       ========================================================= -->
+  <section id="panelView" class="view-section">
+    <div class="subpage-topbar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-back-home" onclick="openLandingPage()">← मुख्य पृष्ठ (Home)</button>
+        <button type="button" class="btn-login-mini" onclick="openPublicForm()">📝 Run Form 2027</button>
+        <button type="button" class="btn-login-mini" onclick="openBibView()">🏅 Bib Card</button>
+      </div>
+      <div class="subpage-actions">
+        <span id="activeRoleBadge" class="role-badge">PUBLIC</span>
+        <button type="button" class="btn-logout" onclick="logoutSession()">🚪 Logout</button>
+      </div>
+    </div>
+
+    <div class="panel-workspace">
+      <div class="panel-card">
+        <div class="panel-top">
+          <div>
+            <h2 id="panelHeading">🛡️ Admin Panel</h2>
+            <p id="panelSubHeading" style="font-size:12.5px; color:var(--text-muted);">सर्व अर्जांची यादी, Payment Filter, Form Edit आणि Razorpay Settings (<span id="regCountBadge">0</span> नोंदणी)</p>
+          </div>
+          <div class="panel-mode-switch">
+            <button type="button" class="btn-print" onclick="exportCSV()">📥 CSV</button>
+          </div>
+        </div>
+
+        <!-- Payment Count Summary Cards -->
+        <div class="stats-grid">
+          <div class="stat-box stat-box-purple">
+            <div class="stat-label">एकूण फॉर्म (Total Forms)</div>
+            <div class="stat-val" id="statTotalForms">0</div>
+          </div>
+          <div class="stat-box stat-box-mint">
+            <div class="stat-label">पेमेंट स्वीकारलेले फॉर्म (Paid Count)</div>
+            <div class="stat-val" id="statPaidCount">0</div>
+          </div>
+          <div class="stat-box stat-box-coral">
+            <div class="stat-label">प्रलंबित पेमेंट (Pending Count)</div>
+            <div class="stat-val" id="statPendingCount">0</div>
+          </div>
+          <div class="stat-box stat-box-blue">
+            <div class="stat-label">एकूण जमा फी (Collected Amount)</div>
+            <div class="stat-val" id="statCollectedAmount">₹0</div>
+          </div>
+        </div>
+
+        <!-- Razorpay Payment Gateway Settings (Admin Only) -->
+        <div id="razorpaySettingsBox" class="assistant-manager-box">
+          <div style="background:#ffffff; border:1.5px solid #bfdbfe; border-radius:10px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div>
+                <h3 style="font-size:14.5px; font-weight:800; color:#1e3a8a;">⚡ Razorpay Payment Gateway Settings</h3>
+                <small style="color:var(--text-muted);">ही डेमो आवृत्ती फक्त स्थानिक Payment Simulator वापरते. Razorpay Key ID येथे सेव्ह केले तरी खरे पेमेंट सुरू होणार नाही. प्रत्यक्ष पेमेंटसाठी सुरक्षित Backend आवश्यक आहे.</small>
+              </div>
+              <span class="rzp-badge" id="rzpOnlineTotalBadge">Online Paid: 0 (₹0)</span>
+            </div>
+            <form style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;" onsubmit="saveRazorpayConfig(event)">
+              <input
+                type="text"
+                id="adminRzpKeyInput"
+                placeholder="उदा. rzp_test_1DP5mmOlF5G5ag"
+                style="flex:1; min-width:220px; padding:8px 11px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; font-family:'Poppins', sans-serif;"
+                required
+              />
+              <button type="submit" class="btn-qr-scan">💾 Save Razorpay Key</button>
+              <button type="button" class="btn-reset" style="padding:8px 12px; font-size:12.5px;" onclick="resetRazorpayDemoKey()">Demo Key वापरा</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Admin Search & Payment Filter Bar -->
+        <div class="admin-find-bar">
+          <input
+            type="text"
+            id="adminSearchInput"
+            class="admin-find-input"
+            placeholder="QR कोड, नोंदणी क्र. (उदा. 3001), नाव, मोबाईल किंवा Razorpay ID टाकून शोधा..."
+            oninput="renderRecordsTable()"
+          />
+          <select id="paymentFilterSelect" class="payment-filter-select" onchange="renderRecordsTable()" title="Payment प्रमाणे शोधा">
+            <option value="ALL">Payment: सर्व (All)</option>
+            <option value="Paid">🔒 Paid (स्वीकारलेले)</option>
+            <option value="Payment Pending">⏳ Payment Pending (प्रलंबित)</option>
+          </select>
+          <button type="button" class="btn-qr-scan" onclick="simulateQRQuickFind()">📷 QR क्विक फाइंड</button>
+          <button type="button" class="btn-reset" onclick="clearAdminSearch()">क्लिअर</button>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>QR कोड</th>
+                <th>नोंदणी क्र.</th>
+                <th>नाव व पत्ता</th>
+                <th>संपर्क</th>
+                <th>वय / लिंग</th>
+                <th>टी-शर्ट / गट</th>
+                <th>सर्व Dates (अर्ज / पेमेंट / अपडेट)</th>
+                <th>पेमेंट स्टेटस व Razorpay ID</th>
+                <th>Edit</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody">
+              <tr>
+                <td colspan="9" style="text-align:center; padding:20px; color:#6b7280;">अद्याप कोणतीही नोंदणी झालेली नाही.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 5: BIB CARD GENERATOR (bibView)
+       ========================================================= -->
+  <section id="bibView" class="view-section">
+    <div class="subpage-topbar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-back-home" onclick="openLandingPage()">← मुख्य पृष्ठ (Home)</button>
+        <button type="button" id="backToPanelFromBibBtn" class="btn-login-mini" style="display:none;" onclick="returnToPanel()">🛡️ Panel वर परत जा</button>
+      </div>
+      <div class="subpage-actions">
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ Print Bib Card</button>
+      </div>
+    </div>
+
+    <div class="bib-wrapper">
+      <div class="bib-controls">
+        <div class="bib-ctrl-group">
+          <label for="bibNumberInput">बिब नंबर (3001 – 3550)</label>
+          <input type="number" id="bibNumberInput" value="3001" min="1" max="9999" oninput="updateBibPreview()" />
+        </div>
+        <div class="bib-ctrl-group">
+          <label for="bibLeftText">डावीकडील ट्रॅक नाव</label>
+          <select id="bibLeftText" onchange="updateBibPreview()">
+            <option value="3K Run Female" selected>3K Run Female</option>
+            <option value="3K Run Male">3K Run Male</option>
+            <option value="5K Run Female">5K Run Female</option>
+            <option value="5K Run Male">5K Run Male</option>
+            <option value="7K Run Female">7K Run Female</option>
+            <option value="7K Run Male">7K Run Male</option>
+          </select>
+        </div>
+        <div class="bib-ctrl-group">
+          <label for="bibRightText">उजवीकडील तारीख</label>
+          <input type="text" id="bibRightText" value="9th February 2027" oninput="updateBibPreview()" />
+        </div>
+        <div class="bib-ctrl-group">
+          <label for="bibTopHeader">वरील श्रेणी शीर्षक</label>
+          <input type="text" id="bibTopHeader" value="महिलासाठी ८ ते १५ वर्षा पर्यंत" oninput="updateBibPreview()" />
+        </div>
+      </div>
+
+      <div id="bibCaptionDisplay" class="bib-top-caption">महिलासाठी ८ ते १५ वर्षा पर्यंत</div>
+
+      <div class="bib-card">
+        <div class="bib-header">
+          <div class="main-event-logo" style="align-items:flex-start;">
+            <div class="event-title-top" style="font-size:22px;">ERANDOL</div>
+            <div class="event-title-run" style="font-size:36px;">RUN</div>
+            <div class="event-title-sub">MARATHON 2027</div>
+          </div>
+          <div class="sponsor-badge" style="width:74px; height:74px; font-size:11px; border-width:3px; border-color:#15803d; color:#15803d;">
+            सेवा<br>फाऊंडेशन
+          </div>
+        </div>
+
+        <div class="bib-band">
+          <div id="bibLeftDisplay" class="bib-side-text">3K Run Female</div>
+          <div id="bibMainNumber" class="bib-number-display">3001</div>
+          <div id="bibRightDisplay" class="bib-side-text right">9th February 2027</div>
+        </div>
+
+        <div class="bib-footer">
+          <div class="bib-icon-box" title="Medal">🏅</div>
+          <div class="bib-icon-box" title="Refreshments">🍴</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POST-SUBMIT RECEIPT MODAL (Clean confirmation + auto PDF slip download, no Panel/Next buttons) -->
+  <div id="receiptModal" class="modal-backdrop" onclick="if(event.target === this) closeReceiptModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close-icon" onclick="closeReceiptModal()" title="बंद करा">✕</button>
+      <div class="modal-title">✅ प्रवेश अर्ज यशस्वीरित्या सबमिट झाला!</div>
+      <div class="receipt-flex">
+        <div id="receiptContent" class="receipt-details"></div>
+        <div class="receipt-qr-box">
+          <img id="receiptQrImg" class="mini-qr-img" style="width:92px; height:92px;" alt="Form QR Code" />
+          <span id="receiptQrLabel">QR: 3001</span>
+        </div>
+      </div>
+      <div class="pdf-auto-status" id="pdfAutoStatus">
+        <span>📥</span>
+        <span>नोंदणी पावती PDF स्लिप (<strong id="pdfFileNameLabel">Erandol-Run-Slip-3001.pdf</strong>) आपोआप डाउनलोड झाली आहे.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT FORM & PAYMENT MODAL -->
+  <div id="editRecordModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">✏️ अर्ज माहिती व पेमेंट अपडेट करा</div>
+      <form id="editRecordForm" onsubmit="saveEditedRecord(event)">
+        <input type="hidden" id="editRecordIdx" />
+        <div class="edit-grid-2">
+          <div class="field-group">
+            <label for="editFullName">स्पर्धकाचे नाव</label>
+            <input type="text" id="editFullName" required />
+          </div>
+          <div class="field-group">
+            <label for="editContact">संपर्क (मोबाईल)</label>
+            <input type="tel" id="editContact" maxlength="10" pattern="[0-9]{10}" required />
+          </div>
+          <div class="field-group">
+            <label for="editEntryDate">अर्ज दिनांक</label>
+            <input type="date" id="editEntryDate" required />
+          </div>
+          <div class="field-group">
+            <label for="editPaymentStatus">पेमेंट स्टेटस <span id="editLockHint" style="color:#6b21a8; font-size:11px;"></span></label>
+            <select id="editPaymentStatus">
+              <option value="Payment Pending">⏳ Payment Pending</option>
+              <option value="Paid">🔒 Paid (Locked by Same User)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="editAge">वय (वर्षे)</label>
+            <input type="number" id="editAge" min="5" max="100" required />
+          </div>
+          <div class="field-group">
+            <label for="editGender">लिंग</label>
+            <select id="editGender">
+              <option value="पुरुष">पुरुष</option>
+              <option value="महिला">महिला</option>
+              <option value="इतर">इतर</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="editTshirt">टी-शर्ट साइज</label>
+            <select id="editTshirt">
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+              <option value="XXXL">XXXL</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="editGroup">स्पर्धा गट</label>
+            <select id="editGroup">
+              <option value="पुरुष गट">पुरुष गट</option>
+              <option value="महिला गट">महिला गट</option>
+            </select>
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="editDistance">अंतर (Distance)</label>
+            <select id="editDistance">
+              <option value="3 Km">3 Km</option>
+              <option value="5 Km">5 Km</option>
+              <option value="7 Km">7 Km</option>
+              <option value="7 Km (एरंडोल बाहेरील)">7 Km (एरंडोल बाहेरील)</option>
+            </select>
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="editAddrLine1">पत्ता ओळ १</label>
+            <input type="text" id="editAddrLine1" required />
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="editAddrLine2">पत्ता ओळ २</label>
+            <input type="text" id="editAddrLine2" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-reset" onclick="closeEditModal()">रद्द करा</button>
+          <button type="submit" class="btn-submit">बदल सेव्ह करा</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DEMO PAYMENT SIMULATOR (No real money is collected) -->
+  <div id="razorpaySimModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px; border-top-color:#2563eb;">
+      <div class="rzp-sim-header">
+        <div>
+          <div style="font-size:15px; font-weight:900; font-family:'Poppins', sans-serif;">🧪 Demo Payment Simulator</div>
+          <div style="font-size:11.5px; color:#cbd5e1;">खरे Razorpay पेमेंट नाही</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:18px; font-weight:900; font-family:'Poppins', sans-serif;">₹100.00</div>
+          <div style="font-size:10.5px; color:#93c5fd;" id="rzpSimRegLabel">Reg #3001</div>
+        </div>
+      </div>
+
+      <div id="rzpSimApplicantInfo" style="font-size:12.5px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:9px 11px; margin-bottom:10px;"></div>
+
+      <div style="margin:10px 0;padding:9px 11px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;font-weight:800;line-height:1.5;">ही फक्त चाचणी प्रक्रिया आहे. कोणत्याही UPI ID, कार्ड किंवा बँक खात्यातून पैसे घेतले जाणार नाहीत.</div>
+      <div style="font-size:12.5px; font-weight:800; color:#334155;">डेमोसाठी पद्धत निवडा:</div>
+      <div class="rzp-method-grid">
+        <button type="button" class="rzp-method-btn active" onclick="pickRzpSimMethod(this, 'UPI')">📱 UPI / QR</button>
+        <button type="button" class="rzp-method-btn" onclick="pickRzpSimMethod(this, 'Card')">💳 Card</button>
+        <button type="button" class="rzp-method-btn" onclick="pickRzpSimMethod(this, 'NetBanking')">🏦 NetBanking</button>
+      </div>
+
+      <div class="field-group">
+        <label for="rzpSimUpiInput" id="rzpSimInputLabel">UPI ID (उदा. runner@okaxis)</label>
+        <input type="text" id="rzpSimUpiInput" value="runner@okicici" />
+      </div>
+
+      <div class="modal-actions" style="justify-content:space-between; margin-top:14px;">
+        <button type="button" class="btn-reset" onclick="cancelRazorpaySim()">रद्द करा (Cancel)</button>
+        <button type="button" class="btn-submit" style="background:linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);" onclick="confirmRazorpaySimPayment()">
+          🧪 Demo Complete (No Real Payment)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offscreen HTML Slip Stage for html2canvas + jsPDF -->
+  <div id="pdfSlipRenderStage" class="pdf-slip-render-stage" aria-hidden="true"></div>
+
+  <script>
+    // Storage keys for persistent state
+    const STORAGE_KEYS = {
+      RECORDS: 'erandol_marathon_2027_records',
+      SESSION: 'erandol_marathon_2027_session',
+      RZP_KEY: 'erandol_rzp_key_id'
+    };
+
+    const DEFAULT_DEMO_RZP_KEY = 'rzp_test_Erandol2027Demo';
+    const ENTRY_FEE = 100;
+    const BASE_REG_NO = 3001;
+
+    // Application state
+    let records = [];
+    let currentSession = null; // { role: 'ADMIN', username: 'admin' }
+    let pendingRazorpayDraft = null;
+    let selectedRzpSimMethod = 'UPI';
+    let toastTimer = null;
+
+    // Show toast notification message
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('show');
+      }, 3600);
+    }
+
+    // Generate a genuine, scannable QR code using qrcode-generator.
+    // If the CDN is unavailable, show a readable fallback instead of a fake QR pattern.
+    function generateQrSvgDataUri(text) {
+      try {
+        if (typeof qrcode !== 'function') throw new Error('QR library unavailable');
+        const qr = qrcode(0, 'M');
+        qr.addData(String(text));
+        qr.make();
+        return qr.createDataURL(5, 2);
+      } catch (error) {
+        console.error('QR generation failed:', error);
+        const safeText = escapeHtml(String(text).slice(0, 48));
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" fill="#fff" stroke="#dc2626" stroke-width="4"/><text x="90" y="78" text-anchor="middle" font-size="15" fill="#dc2626">QR unavailable</text><text x="90" y="105" text-anchor="middle" font-size="9" fill="#111827">${safeText}</text></svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+    }
+
+    // Load data from localStorage safely
+    function loadAppState() {
+      try {
+        const savedRecords = localStorage.getItem(STORAGE_KEYS.RECORDS);
+        const parsedRecords = savedRecords ? JSON.parse(savedRecords) : [];
+        records = Array.isArray(parsedRecords) ? parsedRecords.filter(rec => rec && typeof rec === 'object' && rec.regNo) : [];
+      } catch (e) {
+        records = [];
+      }
+
+      try {
+        const savedSession = sessionStorage.getItem(STORAGE_KEYS.SESSION);
+        const parsed = savedSession ? JSON.parse(savedSession) : null;
+        currentSession = (parsed && parsed.role === 'ADMIN') ? parsed : null;
+      } catch (e) {
+        currentSession = null;
+      }
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
+      } catch (e) {
+        console.error('Failed to save records:', e);
+      }
+      updateRegNoInput();
+      updateBadgesAndStats();
+    }
+
+    function saveSession() {
+      try {
+        if (currentSession) {
+          sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentSession));
+        } else {
+          sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+        }
+      } catch (e) {
+        console.error('Session save error:', e);
+      }
+      updateSessionUI();
+    }
+
+    // Calculate next auto-increment registration number
+    function getNextRegNo() {
+      if (!records.length) return String(BASE_REG_NO);
+      const maxNo = records.reduce((max, item) => {
+        const num = parseInt(item.regNo, 10);
+        return !isNaN(num) && num > max ? num : max;
+      }, BASE_REG_NO - 1);
+      return String(maxNo + 1);
+    }
+
+    function updateRegNoInput() {
+      const regInput = document.getElementById('regNo');
+      if (regInput) {
+        regInput.value = getNextRegNo();
+      }
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // Switch active view cleanly
+    function switchView(viewId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewId === 'panelView') {
+        renderPanelView();
+      }
+    }
+
+    function openLandingPage() {
+      switchView('landingView');
+    }
+
+    function openPublicForm() {
+      updateRegNoInput();
+      switchView('formView');
+    }
+
+    function openLoginPage() {
+      if (currentSession && currentSession.role === 'ADMIN') {
+        switchView('panelView');
+        return;
+      }
+      switchView('loginView');
+      setTimeout(() => document.getElementById('loginUser')?.focus(), 80);
+    }
+
+    function openBibView() {
+      const backBtn = document.getElementById('backToPanelFromBibBtn');
+      if (backBtn) {
+        backBtn.style.display = currentSession ? 'inline-flex' : 'none';
+      }
+      switchView('bibView');
+    }
+
+    function returnToPanel() {
+      if (currentSession) {
+        switchView('panelView');
+      } else {
+        openLoginPage();
+      }
+    }
+
+    // Handle Admin Login Form Submission
+    function handleRoleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value.trim();
+      const msgBox = document.getElementById('loginMsgBox');
+
+      if (username === 'admin' && password === '2027') {
+        currentSession = { role: 'ADMIN', username: 'admin' };
+        saveSession();
+        msgBox.style.display = 'none';
+        showToast('✅ Admin लॉगिन यशस्वी झाले!');
+        switchView('panelView');
+      } else {
+        msgBox.textContent = '❌ चुकीचा Admin Username किंवा Password!';
+        msgBox.style.display = 'block';
+      }
+    }
+
+    function logoutSession() {
+      currentSession = null;
+      saveSession();
+      showToast('🚪 तुम्ही यशस्वीरित्या Logout झाला आहात.');
+      openLandingPage();
+    }
+
+    function updateSessionUI() {
+      const roleBadge = document.getElementById('activeRoleBadge');
+      const landingLoginText = document.getElementById('landingLoginLinkText');
+
+      if (currentSession) {
+        if (roleBadge) roleBadge.textContent = `ADMIN: ${currentSession.username}`;
+        if (landingLoginText) landingLoginText.textContent = 'Admin Panel';
+      } else {
+        if (roleBadge) roleBadge.textContent = 'PUBLIC';
+        if (landingLoginText) landingLoginText.textContent = 'Admin Login';
+      }
+    }
+
+    // T-Shirt & Track Table Selection
+    function selectTshirt(cell) {
+      document.querySelectorAll('#tshirtTable .check-cell').forEach(td => {
+        td.classList.remove('selected');
+        td.textContent = '';
+      });
+      cell.classList.add('selected');
+      cell.textContent = '✓';
+      document.getElementById('selectedTshirt').value = cell.dataset.size;
+      document.getElementById('tshirtTable').classList.remove('table-error');
+    }
+
+    function selectTrack(cell) {
+      document.querySelectorAll('#trackTable .check-cell').forEach(td => {
+        td.classList.remove('selected');
+        td.textContent = '';
+      });
+      cell.classList.add('selected');
+      cell.textContent = '✓';
+      document.getElementById('selectedGroup').value = cell.dataset.group;
+      document.getElementById('selectedDistance').value = cell.dataset.dist;
+      document.getElementById('trackTable').classList.remove('table-error');
+    }
+
+    // Auto-calculate age when DOB is selected
+    document.getElementById('dob').addEventListener('change', function () {
+      if (!this.value) return;
+      const [dobYear, dobMonth, dobDay] = this.value.split('-').map(Number);
+      const refYear = 2027, refMonth = 2, refDay = 9;
+      let age = refYear - dobYear;
+      if (refMonth < dobMonth || (refMonth === dobMonth && refDay < dobDay)) age--;
+      if (age >= 5 && age <= 100) {
+        document.getElementById('age').value = age;
+      }
+    });
+
+    // Reset Public Entry Form
+    function resetFormFields() {
+      const form = document.getElementById('marathonForm');
+      form.reset();
+      updateRegNoInput();
+      document.getElementById('entryDate').value = getTodayISO();
+      document.getElementById('selectedTshirt').value = '';
+      document.getElementById('selectedGroup').value = '';
+      document.getElementById('selectedDistance').value = '';
+
+      document.querySelectorAll('.check-cell').forEach(td => {
+        td.classList.remove('selected');
+        td.textContent = '';
+      });
+      document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+      document.getElementById('tshirtTable').classList.remove('table-error');
+      document.getElementById('trackTable').classList.remove('table-error');
+      document.getElementById('agreementBox').classList.remove('invalid');
+      document.getElementById('errorBanner').style.display = 'none';
+    }
+
+    // Razorpay Key ID Storage & Admin Configuration
+    function getRazorpayKeyId() {
+      const saved = localStorage.getItem(STORAGE_KEYS.RZP_KEY);
+      return (saved && saved.trim()) ? saved.trim() : DEFAULT_DEMO_RZP_KEY;
+    }
+
+    function saveRazorpayConfig(event) {
+      event.preventDefault();
+      if (!currentSession || currentSession.role !== 'ADMIN') return;
+      const keyInp = document.getElementById('adminRzpKeyInput');
+      const val = (keyInp?.value || '').trim();
+      if (!val) return;
+      localStorage.setItem(STORAGE_KEYS.RZP_KEY, val);
+      showToast('✅ Razorpay Key ID यशस्वीरित्या सेव्ह केला आहे!');
+    }
+
+    function resetRazorpayDemoKey() {
+      if (!currentSession || currentSession.role !== 'ADMIN') return;
+      localStorage.setItem(STORAGE_KEYS.RZP_KEY, DEFAULT_DEMO_RZP_KEY);
+      const keyInp = document.getElementById('adminRzpKeyInput');
+      if (keyInp) keyInp.value = DEFAULT_DEMO_RZP_KEY;
+      showToast('⚡ Demo Razorpay Key सेट केली आहे.');
+    }
+
+    // Complete registration save, receipt modal & auto PDF slip download
+    function finalizeRegistrationSubmission(recordObj) {
+      records.push(recordObj);
+      saveRecords();
+      openReceiptModal(recordObj);
+      autoDownloadRegistrationPdfSlip(recordObj);
+      resetFormFields();
+    }
+
+    // DEMO BUILD: Never launch live Razorpay from this standalone HTML.
+    // A real Razorpay integration requires a trusted backend to create orders
+    // and verify payment signatures before a record can be marked Paid.
+    function initiateRazorpayPayment(draftRecord) {
+      pendingRazorpayDraft = draftRecord;
+      openRazorpaySimModal(draftRecord);
+    }
+
+    function openRazorpaySimModal(draft) {
+      document.getElementById('rzpSimRegLabel').textContent = `Reg #${draft.regNo}`;
+      document.getElementById('rzpSimApplicantInfo').innerHTML = `
+        <strong>${escapeHtml(draft.fullName)}</strong> • 📱 ${escapeHtml(draft.contact)}<br />
+        <span style="color:#475569;">गट: ${escapeHtml(draft.group)} (${escapeHtml(draft.distance)}) • टी-शर्ट: ${escapeHtml(draft.tshirt)}</span>
+      `;
+      document.getElementById('razorpaySimModal').classList.add('open');
+    }
+
+    function pickRzpSimMethod(btn, method) {
+      selectedRzpSimMethod = method;
+      document.querySelectorAll('.rzp-method-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const label = document.getElementById('rzpSimInputLabel');
+      const input = document.getElementById('rzpSimUpiInput');
+      if (method === 'UPI') {
+        label.textContent = 'UPI ID (उदा. runner@okaxis)';
+        input.value = 'runner@okicici';
+      } else if (method === 'Card') {
+        label.textContent = 'Demo Card Number';
+        input.value = '4111 •••• •••• 1111';
+      } else {
+        label.textContent = 'Select Bank';
+        input.value = 'State Bank of India (SBI)';
+      }
+    }
+
+    function cancelRazorpaySim() {
+      document.getElementById('razorpaySimModal').classList.remove('open');
+      pendingRazorpayDraft = null;
+      showToast('⚠️ Razorpay पेमेंट रद्द केले गेले.');
+    }
+
+    function confirmRazorpaySimPayment() {
+      if (!pendingRazorpayDraft) return;
+      const randomToken = Math.random().toString(36).substring(2, 10).toUpperCase();
+      const simulatedPayId = `pay_RZP${pendingRazorpayDraft.regNo}${randomToken}`;
+
+      const completedRecord = {
+        ...pendingRazorpayDraft,
+        paymentStatus: 'Payment Pending',
+        paymentMode: `DEMO SIMULATION (${selectedRzpSimMethod}) - NO MONEY COLLECTED`,
+        razorpayPaymentId: '',
+        paidBy: 'Demo Simulator',
+        paidByRole: 'DEMO',
+        paidDate: ''
+      };
+
+      document.getElementById('razorpaySimModal').classList.remove('open');
+      pendingRazorpayDraft = null;
+      finalizeRegistrationSubmission(completedRecord);
+      showToast('🧪 डेमो पूर्ण. नोंदणी सेव्ह झाली; खरे पेमेंट झालेले नाही.');
+    }
+
+    // Handle Form Submission & Validation
+    document.getElementById('marathonForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      let isValid = true;
+      const requiredInputs = ['fullName', 'addrLine1', 'addrLine2', 'dob', 'age', 'gender', 'contact'];
+      requiredInputs.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value || !el.value.trim()) {
+          el.classList.add('invalid');
+          isValid = false;
+        } else {
+          el.classList.remove('invalid');
+        }
+      });
+
+      const contactEl = document.getElementById('contact');
+      if (!/^[0-9]{10}$/.test(contactEl.value.trim())) {
+        contactEl.classList.add('invalid');
+        isValid = false;
+      }
+
+      const tshirtVal = document.getElementById('selectedTshirt').value;
+      if (!tshirtVal) {
+        document.getElementById('tshirtTable').classList.add('table-error');
+        isValid = false;
+      } else {
+        document.getElementById('tshirtTable').classList.remove('table-error');
+      }
+
+      const groupVal = document.getElementById('selectedGroup').value;
+      const distVal = document.getElementById('selectedDistance').value;
+      if (!groupVal || !distVal) {
+        document.getElementById('trackTable').classList.add('table-error');
+        isValid = false;
+      } else {
+        document.getElementById('trackTable').classList.remove('table-error');
+      }
+
+      const agreeEl = document.getElementById('agreeRules');
+      const agreeBox = document.getElementById('agreementBox');
+      if (!agreeEl.checked) {
+        agreeBox.classList.add('invalid');
+        isValid = false;
+      } else {
+        agreeBox.classList.remove('invalid');
+      }
+
+      const errBanner = document.getElementById('errorBanner');
+      if (!isValid) {
+        errBanner.style.display = 'block';
+        showToast('⚠️ कृपया लाल रंगात दर्शवलेली सर्व अनिवार्य माहिती भरा.');
+        return;
+      }
+      errBanner.style.display = 'none';
+
+      const regNo = getNextRegNo();
+      const entryDate = document.getElementById('entryDate').value || getTodayISO();
+      const draftRecord = {
+        regNo,
+        entryDate,
+        fullName: document.getElementById('fullName').value.trim(),
+        addrLine1: document.getElementById('addrLine1').value.trim(),
+        addrLine2: document.getElementById('addrLine2').value.trim(),
+        dob: document.getElementById('dob').value,
+        age: document.getElementById('age').value.trim(),
+        gender: document.getElementById('gender').value,
+        contact: contactEl.value.trim(),
+        email: document.getElementById('email').value.trim(),
+        tshirt: tshirtVal,
+        group: groupVal,
+        distance: distVal,
+        fee: ENTRY_FEE,
+        paymentStatus: 'Payment Pending',
+        paymentMode: 'Razorpay',
+        razorpayPaymentId: '',
+        paidBy: '',
+        paidByRole: '',
+        paidDate: '',
+        updatedAt: ''
+      };
+
+      initiateRazorpayPayment(draftRecord);
+    });
+
+    // Post-Submit Receipt Modal
+    function openReceiptModal(rec) {
+      const modal = document.getElementById('receiptModal');
+      const content = document.getElementById('receiptContent');
+      const qrImg = document.getElementById('receiptQrImg');
+      const qrLabel = document.getElementById('receiptQrLabel');
+      const fileLabel = document.getElementById('pdfFileNameLabel');
+
+      const statusHtml = rec.paymentStatus === 'Paid'
+        ? `<span style="color:#059669; font-weight:900;">✅ Paid (${escapeHtml(rec.paymentMode || 'Razorpay')})</span>`
+        : `<span style="color:#b45309; font-weight:800;">⏳ ${escapeHtml(rec.paymentStatus)}</span>`;
+
+      const rzpTxnHtml = rec.razorpayPaymentId
+        ? `<div><strong>Razorpay Payment ID:</strong> <code style="color:#1d4ed8; font-weight:800;">${escapeHtml(rec.razorpayPaymentId)}</code></div>`
+        : '';
+
+      content.innerHTML = `
+        <div><strong>नोंदणी क्रमांक:</strong> <span style="color:#5b21b6; font-weight:900;">${escapeHtml(rec.regNo)}</span></div>
+        <div><strong>स्पर्धकाचे नाव:</strong> ${escapeHtml(rec.fullName)}</div>
+        <div><strong>संपर्क:</strong> ${escapeHtml(rec.contact)}</div>
+        <div><strong>गट व अंतर:</strong> ${escapeHtml(rec.group)} • ${escapeHtml(rec.distance)}</div>
+        <div><strong>टी-शर्ट साइज:</strong> ${escapeHtml(rec.tshirt)}</div>
+        <div><strong>प्रवेश फी:</strong> ₹${rec.fee} (${statusHtml})</div>
+        ${rzpTxnHtml}
+      `;
+
+      const qrPayload = `ERANDOL-RUN-2027|REG:${rec.regNo}|NAME:${rec.fullName}|MOB:${rec.contact}|STATUS:${rec.paymentStatus}`;
+      qrImg.src = generateQrSvgDataUri(qrPayload);
+      qrLabel.textContent = `QR: ${rec.regNo}`;
+      if (fileLabel) fileLabel.textContent = `Erandol-Run-Slip-${rec.regNo}.pdf`;
+      modal.classList.add('open');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.remove('open');
+    }
+
+    // Print only the generated registration slip when PDF libraries are unavailable.
+    function printRegistrationSlip() {
+      document.body.classList.add('printing-slip');
+      try {
+        window.print();
+      } finally {
+        document.body.classList.remove('printing-slip');
+      }
+    }
+
+    // Auto-download crisp Marathi + QR PDF Registration Slip using html2canvas + jsPDF
+    async function autoDownloadRegistrationPdfSlip(rec) {
+      const fileName = `Erandol-Run-Slip-${rec.regNo}.pdf`;
+      const stage = document.getElementById('pdfSlipRenderStage');
+      const qrPayload = `ERANDOL-RUN-2027|REG:${rec.regNo}|NAME:${rec.fullName}|MOB:${rec.contact}|STATUS:${rec.paymentStatus}`;
+      const qrSrc = generateQrSvgDataUri(qrPayload);
+
+      const slipStatusBadge = rec.paymentStatus === 'Paid'
+        ? `<span style="background:#d1fae5; color:#065f46; border:1px solid #10b981; padding:3px 12px; border-radius:999px; font-size:12px; font-weight:800;">✅ PAID ₹${rec.fee} (${escapeHtml(rec.paymentMode || 'Razorpay')})</span>`
+        : `<span style="background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:3px 12px; border-radius:999px; font-size:12px; font-weight:800;">⏳ ${escapeHtml(rec.paymentStatus)} (₹${rec.fee})</span>`;
+
+      const slipRzpRow = rec.razorpayPaymentId
+        ? `<tr>
+            <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; color: #6c7293; font-weight: 700;">Razorpay Txn ID:</td>
+            <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; font-weight: 800; color: #1d4ed8;">${escapeHtml(rec.razorpayPaymentId)}</td>
+          </tr>`
+        : '';
+
+      stage.innerHTML = `
+        <div style="border: 3px solid #7e22ce; border-radius: 12px; overflow: hidden; background: #ffffff;">
+          <div style="background: linear-gradient(135deg, #7e22ce 0%, #9a55ff 100%); color: #ffffff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-size: 24px; font-weight: 900; letter-spacing: 0.5px;">ERANDOL RUN MARATHON 2027</div>
+              <div style="font-size: 14px; font-weight: 600; color: #f3e8ff; margin-top: 2px;">प्रवेश अर्ज नोंदणी पावती (Official Registration Slip)</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 8px; font-weight: 800; font-size: 14px;">
+              दिनांक: ${escapeHtml(rec.entryDate)}
+            </div>
+          </div>
+
+          <div style="padding: 20px 24px;">
+            <div style="background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 8px; padding: 10px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 18px; font-weight: 900; color: #5b21b6;">नोंदणी क्रमांक (Reg No): ${escapeHtml(rec.regNo)}</span>
+              ${slipStatusBadge}
+            </div>
+
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+              <table style="flex: 1; border-collapse: collapse; font-size: 13.5px;">
+                <tr>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; color: #6c7293; font-weight: 700; width: 36%;">स्पर्धकाचे नाव:</td>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; font-weight: 800;">${escapeHtml(rec.fullName)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; color: #6c7293; font-weight: 700;">संपुर्ण पत्ता:</td>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; font-weight: 700;">${escapeHtml(rec.addrLine1)}, ${escapeHtml(rec.addrLine2)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; color: #6c7293; font-weight: 700;">जन्म तारीख / वय / लिंग:</td>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; font-weight: 700;">${escapeHtml(rec.dob)} | ${escapeHtml(rec.age)} वर्षे | ${escapeHtml(rec.gender)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; color: #6c7293; font-weight: 700;">संपर्क (मोबाईल):</td>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; font-weight: 800;">${escapeHtml(rec.contact)} ${rec.email ? `(${escapeHtml(rec.email)})` : ''}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; color: #6c7293; font-weight: 700;">स्पर्धा गट व अंतर:</td>
+                  <td style="padding: 7px 6px; border-bottom: 1px solid #ebedf2; font-weight: 800; color: #5b21b6;">${escapeHtml(rec.group)} — ${escapeHtml(rec.distance)}</td>
+                </tr>
+                ${slipRzpRow}
+                <tr>
+                  <td style="padding: 7px 6px; color: #6c7293; font-weight: 700;">टी-शर्ट साइज:</td>
+                  <td style="padding: 7px 6px; font-weight: 800;">${escapeHtml(rec.tshirt)}</td>
+                </tr>
+              </table>
+
+              <div style="width: 155px; border: 1.5px solid #d8b4fe; border-radius: 10px; padding: 12px; text-align: center; background: #faf8ff;">
+                <img src="${qrSrc}" style="width: 124px; height: 124px; display: block; margin: 0 auto 6px;" />
+                <div style="font-size: 13px; font-weight: 900; color: #5b21b6;">QR: ${escapeHtml(rec.regNo)}</div>
+                <div style="font-size: 10.5px; color: #6c7293; margin-top: 2px;">काउंटरवर स्कॅन करा</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 16px; background: #f8f7fc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #374151; line-height: 1.5;">
+              <strong>सहभाग किट:</strong> 1 टी-शर्ट, 1 मेडल, ग्लुकोविटा, पाणी बॉटल, प्रथमोपचार साहित्य.<br />
+              <strong>टीप:</strong> दि. 31/01/2027 पर्यंत नोंदणी व ₹100 प्रवेश फी जमा करणाऱ्या स्पर्धकांना किट व बिब नंबर दिला जाईल.
+            </div>
+          </div>
+        </div>
+      `;
+
+      try {
+        if (window.html2canvas && window.jspdf) {
+          const canvas = await window.html2canvas(stage, { scale: 2, backgroundColor: '#ffffff' });
+          const imgData = canvas.toDataURL('image/png');
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a5' });
+          const pageWidth = pdf.internal.pageSize.getWidth();
+          const pageHeight = pdf.internal.pageSize.getHeight();
+          pdf.addImage(imgData, 'PNG', 14, 14, pageWidth - 28, pageHeight - 28);
+          pdf.save(fileName);
+        } else {
+          printRegistrationSlip();
+        }
+      } catch (err) {
+        console.error('PDF Slip generation error:', err);
+        printRegistrationSlip();
+      } finally {
+        stage.innerHTML = '';
+      }
+    }
+
+    // Update Badges and Summary Cards
+    function updateBadgesAndStats() {
+      const countBadge = document.getElementById('regCountBadge');
+      if (countBadge) countBadge.textContent = records.length;
+
+      const totalForms = records.length;
+      const paidRecords = records.filter(r => r.paymentStatus === 'Paid');
+      const paidCount = paidRecords.length;
+      const pendingCount = totalForms - paidCount;
+      const collectedAmount = paidCount * ENTRY_FEE;
+
+      const elTotal = document.getElementById('statTotalForms');
+      const elPaid = document.getElementById('statPaidCount');
+      const elPending = document.getElementById('statPendingCount');
+      const elAmount = document.getElementById('statCollectedAmount');
+
+      if (elTotal) elTotal.textContent = totalForms;
+      if (elPaid) elPaid.textContent = paidCount;
+      if (elPending) elPending.textContent = pendingCount;
+      if (elAmount) elAmount.textContent = `₹${collectedAmount.toLocaleString('en-IN')}`;
+
+      const razorpayOnlineTotal = paidRecords.filter(rec => rec.paidByRole === 'RAZORPAY').length;
+      const rzpBadgeEl = document.getElementById('rzpOnlineTotalBadge');
+      if (rzpBadgeEl) {
+        rzpBadgeEl.textContent = `Online Paid: ${razorpayOnlineTotal} (₹${razorpayOnlineTotal * ENTRY_FEE})`;
+      }
+    }
+
+    // Clear the admin search and restore the full record list.
+    function clearAdminSearch() {
+      const search = document.getElementById('adminSearchInput');
+      const filter = document.getElementById('paymentFilterSelect');
+      if (search) search.value = '';
+      if (filter) filter.value = 'ALL';
+      renderRecordsTable();
+    }
+
+    // Quick lookup accepts a registration number or the text decoded from a QR scan.
+    // Camera scanning is not assumed; this works with any external QR scanner app.
+    function simulateQRQuickFind() {
+      const scannedValue = window.prompt('QR कोड स्कॅनरमधील मजकूर किंवा नोंदणी क्रमांक टाका:');
+      if (scannedValue === null) return;
+      const value = scannedValue.trim();
+      if (!value) {
+        showToast('कृपया QR मजकूर किंवा नोंदणी क्रमांक टाका.');
+        return;
+      }
+      const regMatch = value.match(/(?:^|[|\s])REG\s*:\s*([^|\s]+)/i);
+      const searchValue = regMatch ? regMatch[1] : value;
+      const search = document.getElementById('adminSearchInput');
+      const filter = document.getElementById('paymentFilterSelect');
+      if (search) search.value = searchValue;
+      if (filter) filter.value = 'ALL';
+      renderRecordsTable();
+      showToast(`🔎 नोंदणी शोधत आहे: ${searchValue}`);
+    }
+
+    // Render Admin Panel UI
+    function renderPanelView() {
+      if (!currentSession || currentSession.role !== 'ADMIN') {
+        openLoginPage();
+        return;
+      }
+
+      const rzpKeyInp = document.getElementById('adminRzpKeyInput');
+      if (rzpKeyInp) {
+        rzpKeyInp.value = getRazorpayKeyId();
+      }
+
+      updateSessionUI();
+      updateBadgesAndStats();
+      renderRecordsTable();
+    }
+
+    // Render Registration Records Table with Search, Filter & QR
+    function renderRecordsTable() {
+      const tbody = document.getElementById('recordsTableBody');
+      if (!tbody) return;
+
+      const query = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+      const paymentFilter = document.getElementById('paymentFilterSelect')?.value || 'ALL';
+
+      const filtered = records
+        .map((rec, originalIndex) => ({ rec, originalIndex }))
+        .filter(({ rec }) => {
+          if (paymentFilter !== 'ALL' && rec.paymentStatus !== paymentFilter) {
+            return false;
+          }
+          if (!query) return true;
+          const haystack = [
+            rec.regNo,
+            rec.fullName,
+            rec.contact,
+            rec.addrLine1,
+            rec.addrLine2,
+            rec.group,
+            rec.distance,
+            rec.tshirt,
+            rec.razorpayPaymentId || ''
+          ].join(' ').toLowerCase();
+          return haystack.includes(query);
+        });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" style="text-align:center; padding:22px; color:#6b7280; font-weight:700;">
+              कोणतीही नोंद सापडली नाही.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(({ rec, originalIndex }) => {
+        const qrPayload = `ERANDOL-RUN-2027|REG:${rec.regNo}|NAME:${rec.fullName}|MOB:${rec.contact}`;
+        const qrSrc = generateQrSvgDataUri(qrPayload);
+        const isPaid = rec.paymentStatus === 'Paid';
+
+        let paymentBadgeHtml = '';
+        if (rec.paidByRole === 'DEMO') {
+          paymentBadgeHtml = `<span class="status-pill status-pending">🧪 Demo Only - Not Paid</span>`;
+        } else if (!isPaid) {
+          paymentBadgeHtml = `<span class="status-pill status-pending">⏳ Payment Pending</span>`;
+        } else if (rec.paidByRole === 'RAZORPAY') {
+          paymentBadgeHtml = `
+            <span class="status-pill status-paid">⚡ Paid (Razorpay)</span>
+            ${rec.razorpayPaymentId ? `<div style="font-size:10.5px; color:#1d4ed8; font-weight:800; margin-top:3px;">ID: ${escapeHtml(rec.razorpayPaymentId)}</div>` : ''}
+          `;
+        } else {
+          paymentBadgeHtml = `<span class="status-pill status-paid">🔒 Paid (Admin Verified)</span>`;
+        }
+
+        return `
+          <tr>
+            <td>
+              <img src="${qrSrc}" alt="QR ${escapeHtml(rec.regNo)}" class="mini-qr-img" />
+            </td>
+            <td><strong style="color:#5b21b6; font-size:14px;">${escapeHtml(rec.regNo)}</strong></td>
+            <td>
+              <strong>${escapeHtml(rec.fullName)}</strong><br />
+              <small style="color:var(--text-muted);">${escapeHtml(rec.addrLine1)}, ${escapeHtml(rec.addrLine2)}</small>
+            </td>
+            <td><strong>${escapeHtml(rec.contact)}</strong>${rec.email ? `<br/><small>${escapeHtml(rec.email)}</small>` : ''}</td>
+            <td>${escapeHtml(rec.age)} वर्षे / ${escapeHtml(rec.gender)}</td>
+            <td>
+              <span class="role-badge">${escapeHtml(rec.tshirt)}</span><br />
+              <small style="font-weight:700;">${escapeHtml(rec.group)} • ${escapeHtml(rec.distance)}</small>
+            </td>
+            <td style="font-size:11.5px;">
+              <div>📅 अर्ज: <strong>${escapeHtml(rec.entryDate)}</strong></div>
+              ${rec.paidDate ? `<div style="color:#065f46;">💳 पेमेंट: <strong>${escapeHtml(rec.paidDate)}</strong></div>` : ''}
+              ${rec.updatedAt ? `<div style="color:#6b21a8;">✏️ अपडेट: <strong>${escapeHtml(rec.updatedAt)}</strong></div>` : ''}
+            </td>
+            <td>${paymentBadgeHtml}</td>
+            <td>
+              <button type="button" class="btn-sm-edit" onclick="openEditModal(${originalIndex})">✏️ Edit</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Edit Record Modal Logic
+    function openEditModal(index) {
+      if (!currentSession) {
+        showToast('कृपया आधी लॉगिन करा.');
+        return;
+      }
+      const rec = records[index];
+      if (!rec) return;
+
+      document.getElementById('editRecordIdx').value = index;
+      document.getElementById('editFullName').value = rec.fullName;
+      document.getElementById('editContact').value = rec.contact;
+      document.getElementById('editEntryDate').value = rec.entryDate;
+      document.getElementById('editPaymentStatus').value = rec.paymentStatus;
+      document.getElementById('editAge').value = rec.age;
+      document.getElementById('editGender').value = rec.gender;
+      document.getElementById('editTshirt').value = rec.tshirt;
+      document.getElementById('editGroup').value = rec.group;
+      document.getElementById('editDistance').value = rec.distance;
+      document.getElementById('editAddrLine1').value = rec.addrLine1;
+      document.getElementById('editAddrLine2').value = rec.addrLine2;
+
+      const paySelect = document.getElementById('editPaymentStatus');
+      const lockHint = document.getElementById('editLockHint');
+      paySelect.disabled = false;
+      lockHint.textContent = rec.paymentStatus === 'Paid' ? `(${rec.paidBy || 'Paid'})` : '';
+
+      document.getElementById('editRecordModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editRecordModal').classList.remove('open');
+    }
+
+    function saveEditedRecord(event) {
+      event.preventDefault();
+      const index = parseInt(document.getElementById('editRecordIdx').value, 10);
+      const rec = records[index];
+      if (!rec || !currentSession) return;
+
+      rec.fullName = document.getElementById('editFullName').value.trim();
+      rec.contact = document.getElementById('editContact').value.trim();
+      rec.entryDate = document.getElementById('editEntryDate').value;
+      rec.age = document.getElementById('editAge').value.trim();
+      rec.gender = document.getElementById('editGender').value;
+      rec.tshirt = document.getElementById('editTshirt').value;
+      rec.group = document.getElementById('editGroup').value;
+      rec.distance = document.getElementById('editDistance').value;
+      rec.addrLine1 = document.getElementById('editAddrLine1').value.trim();
+      rec.addrLine2 = document.getElementById('editAddrLine2').value.trim();
+
+      const paySelect = document.getElementById('editPaymentStatus');
+      const newStatus = paySelect.value;
+      if (newStatus === 'Paid' && rec.paymentStatus !== 'Paid') {
+        rec.paymentStatus = 'Paid';
+        rec.paidBy = currentSession.username;
+        rec.paidByRole = 'ADMIN';
+        rec.paidDate = getTodayISO();
+      } else if (newStatus === 'Payment Pending' && rec.paymentStatus === 'Paid') {
+        rec.paymentStatus = 'Payment Pending';
+        rec.paidBy = '';
+        rec.paidByRole = '';
+        rec.paidDate = '';
+      }
+
+      rec.updatedAt = getTodayISO();
+      saveRecords();
+      closeEditModal();
+      renderRecordsTable();
+      showToast(`✅ नोंदणी क्र. ${rec.regNo} ची माहिती अपडेट झाली.`);
+    }
+
+    // Export Records as UTF-8 CSV (with BOM for Marathi text in Excel)
+    function exportCSV() {
+      if (!records.length) {
+        showToast('⚠️ एक्सपोर्ट करण्यासाठी कोणतीही नोंदणी उपलब्ध नाही.');
+        return;
+      }
+
+      const headers = [
+        'Reg No',
+        'Entry Date',
+        'Full Name',
+        'Address Line 1',
+        'Address Line 2',
+        'DOB',
+        'Age',
+        'Gender',
+        'Contact',
+        'Email',
+        'T-Shirt',
+        'Group',
+        'Distance',
+        'Fee',
+        'Payment Status',
+        'Payment Mode',
+        'Razorpay Payment ID',
+        'Accepted By',
+        'Paid Date',
+        'Updated At'
+      ];
+
+      const rows = records.map(r => [
+        r.regNo,
+        r.entryDate,
+        r.fullName,
+        r.addrLine1,
+        r.addrLine2,
+        r.dob,
+        r.age,
+        r.gender,
+        r.contact,
+        r.email || '',
+        r.tshirt,
+        r.group,
+        r.distance,
+        r.fee,
+        r.paymentStatus,
+        r.paymentMode || 'Razorpay',
+        r.razorpayPaymentId || '',
+        r.paidBy || '',
+        r.paidDate || '',
+        r.updatedAt || ''
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Erandol_Run_Marathon_2027_${getTodayISO()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('📥 CSV फाईल डाउनलोड सुरू झाली आहे.');
+    }
+
+    // Bib Card Live Preview Updater
+    function updateBibPreview() {
+      const bibNum = document.getElementById('bibNumberInput').value || '3001';
+      const leftText = document.getElementById('bibLeftText').value;
+      const rightText = document.getElementById('bibRightText').value;
+      const topHeader = document.getElementById('bibTopHeader').value;
+
+      document.getElementById('bibMainNumber').textContent = bibNum;
+      document.getElementById('bibLeftDisplay').textContent = leftText;
+      document.getElementById('bibRightDisplay').textContent = rightText;
+      document.getElementById('bibCaptionDisplay').textContent = topHeader;
+    }
+
+    // HTML Escape Helper
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      updateRegNoInput();
+      updateSessionUI();
+      updateBadgesAndStats();
+      updateBibPreview();
+      document.getElementById('entryDate').value = getTodayISO();
+    });
+  </script>
+</body>
+</html>
